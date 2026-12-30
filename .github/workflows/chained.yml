@@ -1,4 +1,5 @@
 name: Chained
+run-name: Chained ${{ github.run_id }}
 on:
   workflow_run:
     workflows: [Dispatch]
