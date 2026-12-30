@@ -1,0 +1,27 @@
+name: Dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        type: string
+        required: false
+permissions: {}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    environment: 'spike[a]/1'
+    steps:
+      - env:
+          V: ${{ vars.V }}
+          S: ${{ secrets.S }}
+        run: |
+          echo "RESULT job=a attempt=$GITHUB_RUN_ATTEMPT V=$V S=$(printf %s "$S" | sha256sum | cut -c1-8) event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR triggering=$GITHUB_TRIGGERING_ACTOR"
+  b:
+    runs-on: ubuntu-latest
+    environment: 'spike[a]/1'
+    steps:
+      - env:
+          V: ${{ vars.V }}
+          S: ${{ secrets.S }}
+        run: |
+          echo "RESULT job=b attempt=$GITHUB_RUN_ATTEMPT V=$V S=$(printf %s "$S" | sha256sum | cut -c1-8) event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR triggering=$GITHUB_TRIGGERING_ACTOR"
